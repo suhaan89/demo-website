@@ -1,0 +1,17 @@
+# Your personal profile stays private
+profile.md
+**/profile.md
+
+# Secrets
+.env
+.env.*
+*.key
+
+# Build output
+node_modules/
+out/
+dist/
+*.skill
+public/vo/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+{
+  "name": "demo-website",
+  "description": "Claude skill that builds a clickable app prototype: one click login as different people, real flows, laptop and phone side by side, demo data. No backend.",
+  "owner": {
+    "name": "suhaan89"
+  },
+  "plugins": [
+    {
+      "name": "demo-website",
+      "source": "./",
+      "description": "Claude skill that builds a clickable app prototype: one click login as different people, real flows, laptop and phone side by side, demo data. No backend."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+/* Präsentationshülle: dunkle Bühne, Gerätrahmen, Umschalter. Im Demo-Modus (?demo=web|mob) verschwindet alles außer der App */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0C0D0F;color:#E9E8E4;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.shell{display:grid;grid-template-rows:64px minmax(0,1fr);height:100vh}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--brand,#1CABE2);position:relative}
+.brand-mark::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--brand,#1CABE2)}
+.brand b{display:block;font-size:14px;font-weight:600}
+.brand small{display:block;font-size:11.5px;color:#83848A}
+.seg{display:flex;padding:3px;border-radius:11px;background:#16171A;border:1px solid rgba(255,255,255,.06)}
+.seg button{font:inherit;border:0;background:none;cursor:pointer;padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:500;color:#A2A3A8;transition:.2s}
+.seg button:hover{color:#fff}
+.seg button.on{background:#2B2C31;color:#fff}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;gap:56px;overflow:hidden;background:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1.2px) 0 0/22px 22px}
+.hold{position:relative;flex:none}
+.hold[hidden]{display:none}
+.device{position:absolute;left:0;top:0;transform-origin:0 0}
+.device--web{width:1440px;height:944px;border-radius:14px;overflow:hidden;background:#1A1B1E;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 60px 140px -30px rgba(0,0,0,.8)}
+.chrome{position:relative;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px}
+.chrome i{width:12px;height:12px;border-radius:50%;background:#3A3B41}
+.chrome i:nth-child(1){background:#E2655C}.chrome i:nth-child(2){background:#DFB24A}.chrome i:nth-child(3){background:#5FB456}
+.url{position:absolute;left:50%;top:8px;transform:translateX(-50%);min-width:380px;height:28px;display:grid;place-items:center;border-radius:8px;background:#26272B;font-size:12.5px;color:#9C9DA2}
+.device--web .screen-wrap{width:1440px;height:900px}
+.screen-wrap{position:relative;overflow:hidden;container:screen/inline-size;background:#fff;isolation:isolate}
+.screen{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.device--mob{width:414px;height:868px;padding:12px;border-radius:66px;background:#060607;box-shadow:inset 0 0 0 2px #2A2B30,0 0 0 1px rgba(255,255,255,.07),0 60px 140px -30px rgba(0,0,0,.85)}
+.device--mob .screen-wrap{width:390px;height:844px;border-radius:54px}
+.device--mob .screen{scrollbar-width:none}
+.device--mob .screen::-webkit-scrollbar{display:none}
+.island{position:absolute;top:11px;left:50%;z-index:62;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000;pointer-events:none}
+.statusbar{position:absolute;top:0;left:0;right:0;z-index:61;display:flex;align-items:center;justify-content:space-between;height:50px;padding:4px 30px 0 44px;font:600 15.5px/1 'Geist',system-ui;background:var(--sb-bg,#fff);color:var(--sb-ink,#000);pointer-events:none}
+.statusbar svg{fill:currentColor}
+.sb-ic{display:flex;align-items:center;gap:6px}
+.homebar{position:absolute;bottom:8px;left:50%;z-index:62;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#0b0b0b;opacity:.85;pointer-events:none}
+/* Demo-Modus: nur die App, füllt das Fenster (für Screenshots und Videos) */
+html.demo .bar{display:none}
+html.demo .shell{display:block}
+html.demo .stage{position:fixed;inset:0;background:none;gap:0}
+html.demo .device--web,html.demo .device--mob{width:100vw;height:100vh;padding:0;border-radius:0;box-shadow:none;background:none}
+html.demo .chrome{display:none}
+html.demo .device--web .screen-wrap,html.demo .device--mob .screen-wrap{width:100vw;height:100vh;border-radius:0}
+/* Echtes Handy (schmaler Bildschirm, ohne ?demo): App im Vollbild, die echte Statusleiste des Telefons ersetzt die gezeichnete */
+html.narrow .statusbar,html.narrow .island,html.narrow .homebar{display:none}
+html.narrow{--sb-h:max(12px,env(safe-area-inset-top));--hb-h:max(6px,env(safe-area-inset-bottom))}
+html.demo .stage{height:100dvh}

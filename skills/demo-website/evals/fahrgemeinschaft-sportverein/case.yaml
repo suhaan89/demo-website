@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fahrgemeinschaft-sportverein
+expected_outcome: |
+  Ein lokal lauffähiger, klickbarer Prototyp (statische Seite) mit Handy- und Web-Ansicht, Rollen-Schnellwahl, funktionierendem Kernablauf inklusive Freigabe durch die zuständige Rolle, wenig Text, sicherem Umgang mit Minderjährigen und ohne erfundene Zahlen oder Partner.
